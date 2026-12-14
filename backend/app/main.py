@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.api import health, database, parts
+from app.api import health, database, parts, builds
 from app.core.database import Base, engine
 from app.models import Part, Build, BuildStep
 
@@ -39,6 +39,12 @@ app.include_router(
     parts.router,
     prefix="/api/parts",
     tags=["Parts"]
+)
+
+app.include_router(
+    builds.router,
+    prefix="/api/builds",
+    tags=["Builds"]
 )
 
 
