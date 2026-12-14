@@ -66,3 +66,8 @@ class Part(Base):
         Text,
         nullable=True
     )
+
+    image_path: Mapped[str | None] = mapped_column(
+        String(500),
+        nullable=True
+    )

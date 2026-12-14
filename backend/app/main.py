@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.api import health, database
+from app.api import health, database, parts
 from app.core.database import Base, engine
 from app.models import Part
 
@@ -12,7 +12,6 @@ from app.models import Part
 async def lifespan(app: FastAPI):
     # Create database tables
     Base.metadata.create_all(bind=engine)
-
     yield
 
 
@@ -24,7 +23,6 @@ app = FastAPI(
 )
 
 
-# Register API routers
 app.include_router(
     health.router,
     prefix="/api",
@@ -35,6 +33,12 @@ app.include_router(
     database.router,
     prefix="/api/database",
     tags=["Database"]
+)
+
+app.include_router(
+    parts.router,
+    prefix="/api/parts",
+    tags=["Parts"]
 )
 
 
