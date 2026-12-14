@@ -5,7 +5,7 @@ from fastapi import FastAPI
 
 from app.api import health, database, parts
 from app.core.database import Base, engine
-from app.models import Part
+from app.models import Part, Build, BuildStep
 
 
 @asynccontextmanager
