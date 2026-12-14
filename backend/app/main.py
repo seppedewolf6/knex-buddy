@@ -1,11 +1,26 @@
+
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
+
 from app.api import health, database
+from app.core.database import Base, engine
+from app.models import Part
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Create database tables
+    Base.metadata.create_all(bind=engine)
+
+    yield
 
 
 app = FastAPI(
     title="K'NEX AI Builder",
     description="Local AI-powered K'NEX roller coaster builder",
-    version="0.1.0"
+    version="0.1.0",
+    lifespan=lifespan
 )
 
 
