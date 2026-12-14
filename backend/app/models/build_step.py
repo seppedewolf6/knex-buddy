@@ -1,3 +1,4 @@
+from typing import TYPE_CHECKING
 
 from sqlalchemy import (
     Integer,
@@ -10,6 +11,9 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.core.database import Base
+
+if TYPE_CHECKING:
+    from app.models.build import Build
 
 
 class BuildStep(Base):
