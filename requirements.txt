@@ -6,3 +6,4 @@ PyMuPDF
 ollama
 chromadb
 sentence-transformers
+sqlalchemy
