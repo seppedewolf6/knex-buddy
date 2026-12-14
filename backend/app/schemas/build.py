@@ -42,3 +42,7 @@ class BuildResponse(BaseModel):
     steps: list[BuildStepResponse]
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class BuildStepProgressUpdate(BaseModel):
+    completed: bool

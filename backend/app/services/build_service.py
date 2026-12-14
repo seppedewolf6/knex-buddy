@@ -40,3 +40,65 @@ def get_build_by_id(db: Session, build_id: int) -> Build | None:
         .filter(Build.id == build_id)
         .first()
     )
+
+
+def update_build_step_progress(
+    db: Session,
+    build_id: int,
+    step_id: int,
+    completed: bool
+) -> BuildStep | None:
+
+    step = (
+        db.query(BuildStep)
+        .filter(
+            BuildStep.id == step_id,
+            BuildStep.build_id == build_id
+        )
+        .first()
+    )
+
+    if step is None:
+        return None
+
+    try:
+        # Update de bouwstap
+        step.completed = completed
+
+        # Haal alle stappen van deze achtbaan op
+        build = (
+            db.query(Build)
+            .filter(Build.id == build_id)
+            .first()
+        )
+
+        all_steps = (
+            db.query(BuildStep)
+            .filter(BuildStep.build_id == build_id)
+            .all()
+        )
+
+        # Bepaal de status van de volledige achtbaan
+        if all(step.completed for step in all_steps):
+            build.status = "completed"
+        elif any(step.completed for step in all_steps):
+            build.status = "in_progress"
+        else:
+            build.status = "draft"
+
+        db.commit()
+        db.refresh(step)
+
+        return step
+
+    except Exception:
+        db.rollback()
+        raise
+
+
+def get_all_builds(db: Session) -> list[Build]:
+    return (
+        db.query(Build)
+        .order_by(Build.updated_at.desc())
+        .all()
+    )
