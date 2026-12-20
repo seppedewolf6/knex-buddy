@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "placed_parts": [
+    {
+      "instance_id": "part_001",
+      "part_id": 12,
+      "position_mm": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation_degrees": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "instance_id": "part_002",
+      "part_id": 15,
+      "position_mm": {
+        "x": 100,
+        "y": 0,
+        "z": 0
+      },
+      "rotation_degrees": {
+        "x": 0,
+        "y": 0,
+        "z": 90
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": "part_001",
+      "to": "part_002"
+    }
+  ]
+}

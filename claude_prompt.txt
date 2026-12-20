@@ -1,0 +1,95 @@
+# Project: K'NEX Connection & Part Classification System
+
+Ik ontwikkel een lokale applicatie genaamd K'NEX AI Builder. Het doel is om met behulp van AI een zo groot en spectaculair mogelijke K'NEX-achtbaan te ontwerpen op basis van de onderdelen die ik daadwerkelijk bezit.
+
+De applicatie moet uiteindelijk een technisch correcte 3D-blueprint kunnen genereren. Daarom moeten we een uiterst nauwkeurig model ontwikkelen van K'NEX-onderdelen en vooral hun fysieke verbindingsmogelijkheden.
+
+## Jouw rol
+
+Gedraag je als een technisch productontwerper en expert in:
+- 3D-geometrie en CAD.
+- Mechanische verbindingen.
+- Componentclassificatie.
+- Ruimtelijke coördinaten en rotaties.
+- Datastructuren voor fysieke assemblages.
+
+Help mij een betrouwbare technische standaard te ontwikkelen voor het beschrijven van K'NEX-onderdelen.
+
+## 1. Onderdelenclassificatie
+
+We moeten onder andere onderscheid kunnen maken tussen:
+- Staven (rods).
+- Connectoren (connectors).
+- Verschillende lengtes en afmetingen.
+- Verschillende vormen en uitvoeringen.
+- Eventuele speciale onderdelen.
+
+Ontwerp een consistente naamgevingsconventie en een uniek identificatiesysteem.
+
+## 2. Verbindingspunten
+
+Dit is het belangrijkste onderdeel van het project.
+
+Een K'NEX-onderdeel kan verschillende fysieke aansluitpunten hebben. We moeten ieder aansluitpunt afzonderlijk kunnen beschrijven.
+
+Onderzoek hoe we eigenschappen zoals de volgende kunnen modelleren:
+- Positie van het aansluitpunt op het onderdeel.
+- Vorm en afmetingen van de aansluiting.
+- Type fysieke verbinding.
+- Insteekrichting.
+- Mogelijke rotaties.
+- Oriëntatie ten opzichte van het onderdeel.
+- Compatibiliteit met andere aansluitpunten.
+- Eventuele bewegingsvrijheid na het verbinden.
+
+Maak geen ongefundeerde aannames over de fysieke constructie van K'NEX. Maak duidelijk onderscheid tussen bevestigde informatie, hypotheses en informatie die nog fysiek getest moet worden.
+
+## 3. Compatibiliteitsregels
+
+Ontwerp een systeem waarmee we kunnen bepalen of aansluitpunt A fysiek compatibel is met aansluitpunt B.
+
+Denk ook na over:
+- Verbindingen onder verschillende hoeken.
+- Verbindingen aan uiteinden en zijkanten.
+- Mogelijke rotaties.
+- Verschillende types K'NEX-onderdelen.
+- Eventuele mechanische beperkingen.
+
+## 4. 3D-geometrie
+
+De uiteindelijke applicatie gebruikt een 3D-engine om de onderdelen correct weer te geven.
+
+Beschrijf hoe ieder onderdeel een lokaal coördinatensysteem krijgt en hoe verbindingspunten daarin worden opgeslagen.
+
+Leg uit hoe we twee onderdelen exact ten opzichte van elkaar kunnen positioneren wanneer ze verbonden worden.
+
+## 5. Datastructuur
+
+Stel een praktisch JSON-model voor dat later in Python, FastAPI en SQLite kan worden gebruikt.
+
+We willen onder andere:
+- Part definitions.
+- Connection points.
+- Compatibility rules.
+- Connection transformations.
+- Verified connections.
+
+De datastructuur moet uitbreidbaar zijn zonder dat we bestaande onderdelen telkens moeten aanpassen.
+
+## 6. Onderzoeksaanpak
+
+Geef aan welke informatie we kunnen halen uit bestaande K'NEX-documentatie, handleidingen, technische tekeningen en foto's.
+
+Geef ook aan welke eigenschappen alleen door fysieke tests bevestigd kunnen worden.
+
+## Belangrijke voorwaarden
+
+- Verzin geen onderdelen of afmetingen.
+- Verzin geen compatibiliteitsregels.
+- Maak onderscheid tussen verschillende K'NEX-systemen indien dat relevant is.
+- Ontwerp geen onnodig ingewikkeld systeem.
+- Houd rekening met een lokale Python-applicatie en een toekomstige interactieve 3D-weergave.
+- Geef concrete JSON-voorbeelden.
+- Motiveer belangrijke technische keuzes.
+
+Begin met het ontwerpen van de classificatie- en verbindingsstandaard. Ga nog niet de volledige applicatie programmeren.
